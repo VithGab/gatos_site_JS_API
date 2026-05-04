@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gatinhos Místicos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --preto:       #080810;
+      --escuro:      #0e0e1a;
+      --roxo-escuro: #1a1030;
+      --roxo:        #4a2080;
+      --dourado:     #c9a84c;
+      --dourado-brilho: #f0cc70;
+      --branco-suave: #e8e0d0;
+      --cinza-claro: #9090a0;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--preto);
+      color: var(--branco-suave);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 1.15rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='22' r='7' fill='%23c9a84c' opacity='0.8'/%3E%3Ccircle cx='9' cy='13' r='4' fill='%23c9a84c' opacity='0.8'/%3E%3Ccircle cx='23' cy='13' r='4' fill='%23c9a84c' opacity='0.8'/%3E%3Ccircle cx='5' cy='20' r='3' fill='%23c9a84c' opacity='0.8'/%3E%3Ccircle cx='27' cy='20' r='3' fill='%23c9a84c' opacity='0.8'/%3E%3C/svg%3E") 16 22, auto;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(74, 32, 128, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(74, 32, 128, 0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '✦ ✧ ✦ ✧ ✦ ✧ ✦';
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--dourado);
+      opacity: 0.2;
+      font-size: 1.5rem;
+      letter-spacing: 1rem;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    .icone-gato {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      /* Animação de flutuação suave */
+      animation: flutuar 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.5));
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      color: var(--dourado);
+      text-shadow: 0 0 30px rgba(201, 168, 76, 0.4);
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+    }
+
+    .subtitulo {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: var(--cinza-claro);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .divisor {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--dourado),
+        transparent
+      );
+      opacity: 0.5;
+    }
+
+    .btn-invocar {
+      background: transparent;
+      border: 1px solid var(--dourado);
+      color: var(--dourado);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 10px rgba(201, 168, 76, 0.1),
+                  inset 0 0 10px rgba(201, 168, 76, 0.05);
+    }
+
+    .btn-invocar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--dourado);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+      z-index: -1;
+    }
+
+    .btn-invocar:hover {
+      color: var(--preto);
+      box-shadow: 0 0 25px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn-invocar:hover::before {
+      transform: scaleX(1);
+    }
+
+    .btn-invocar:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #resultado {
+      width: 100%;
+      min-height: 80px;
+      display: none; /* JS vai mostrar via .style.display = 'flex' */
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .cartao {
+      width: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(26, 16, 48, 0.9) 0%,
+        rgba(14, 14, 26, 0.95) 100%
+      );
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      padding: 2rem 2.5rem;
+      position: relative;
+      /* Animação de entrada */
+      animation: revelar 0.6s ease both;
+    }
+
+    .cartao::before,
+    .cartao::after {
+      content: '✦';
+      position: absolute;
+      color: var(--dourado);
+      opacity: 0.6;
+      font-size: 0.8rem;
+    }
+
+    .cartao::before { top: 0.5rem; left: 0.7rem; }
+    .cartao::after  { bottom: 0.5rem; right: 0.7rem; }
+
+    .fato-texto {
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--branco-suave);
+      text-align: center;
+    }
+
+    .fato-texto::before {
+      content: '"';
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 3rem;
+      color: var(--dourado);
+      opacity: 0.3;
+      display: block;
+      line-height: 0.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .contador {
+      font-size: 0.8rem;
+      color: var(--dourado);
+      opacity: 0.6;
+      letter-spacing: 0.2em;
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    #carregando {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--cinza-claro);
+      font-style: italic;
+    }
+
+    .pontinhos {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .ponto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dourado);
+      animation: pulsar 1.2s ease-in-out infinite;
+    }
+
+    .ponto:nth-child(2) { animation-delay: 0.2s; }
+    .ponto:nth-child(3) { animation-delay: 0.4s; }
+
+    .erro {
+      color: #c06060;
+      font-style: italic;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--cinza-claro);
+      font-size: 0.8rem;
+      opacity: 0.5;
+      font-style: italic;
+    }
+
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    @keyframes revelar {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulsar {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50%       { opacity: 1;   transform: scale(1.2); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <span class="icone-gato" role="img" aria-label="Gato místico">🐈‍⬛</span>
+      <h1>Gatinhos Místicos</h1>
+      <p class="subtitulo">Segredos sussurrados pelos felinos das trevas</p>
+    </header>
+
+    <div class="divisor" role="separator"></div>
+    <main>
+      <button
+        class="btn-invocar"
+        id="btnInvocar"
+        onclick="invocarFato()"
+        aria-label="Revelar um segredo felino"
+      >
+        ✦ INVOCAR SEGREDO ✦
+      </button>
+
+      <div id="carregando" role="status" aria-live="polite">
+        <div class="pontinhos" aria-hidden="true">
+          <span class="ponto"></span>
+          <span class="ponto"></span>
+          <span class="ponto"></span>
+        </div>
+        <span>Os espíritos felinos estão sussurrando...</span>
+      </div>
+
+      <section id="resultado" aria-live="polite" aria-label="Fato revelado">
+      </section>
+
+    </main>
+
+    <div class="divisor" role="separator"></div>
+
+    <footer>
+      <p>Segredos fornecidos pela <em>CatFact Ninja API</em> 🐾</p>
+    </footer>
+  </div>
+  <script>
+    let totalFatos = 0;
+
+    function invocarFato() {
+      const btn         = document.getElementById('btnInvocar');
+      const carregando  = document.getElementById('carregando');
+      const resultado   = document.getElementById('resultado');
+
+      btn.disabled = true;                    
+      carregando.style.display = 'flex';      
+      resultado.style.display  = 'none';      
+      resultado.innerHTML      = '';          
+
+      fetch('https://catfact.ninja/fact')
+
+        .then(resposta => resposta.json())
+
+        .then(dados => {
+          totalFatos++;
+
+          resultado.innerHTML = `
+            <article class="cartao">
+              <p class="fato-texto">${dados.fact}</p>
+            </article>
+            <p class="contador">✦ SEGREDO Nº ${totalFatos} REVELADO ✦</p>
+          `;
+
+          resultado.style.display = 'flex';
+        })
+
+        .catch(erro => {
+          resultado.innerHTML = `
+            <p class="erro">
+              🐾 Os espíritos felinos estão dormindo...<br>
+              <small>Tente novamente em instantes.</small>
+            </p>
+          `;
+          resultado.style.display = 'flex';
+
+          console.error('Erro ao consultar a API:', erro);
+        })
+
+        .finally(() => {
+          carregando.style.display = 'none';
+          btn.disabled = false;              
+        });
+    }
+  </script>
+
+</body>
+</html>
